@@ -43,6 +43,7 @@ INSTALLED_APPS = [
 
     'catalog',
     'blog',
+    'users',
 ]
 
 MIDDLEWARE = [
@@ -143,4 +144,13 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+
+AUTH_USER_MODEL = "users.User"
+
+DEFAULT_FROM_EMAIL = "noreply@example.com"
+
+LOGIN_URL = "users:login"
+LOGIN_REDIRECT_URL = "catalog:product_general"
+LOGOUT_REDIRECT_URL = "catalog:product_general"
 
