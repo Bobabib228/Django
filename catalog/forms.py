@@ -33,7 +33,13 @@ class ProductForm(ModelForm):
                 
     class Meta:
         model = Product
-        fields = "__all__"
+        fields = [
+            "name",
+            "description",
+            "image",
+            "category",
+            "price",
+        ]
 
     def clean_name(self):
         name = self.cleaned_data["name"].casefold()
